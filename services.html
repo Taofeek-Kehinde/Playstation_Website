@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS5 Station - Services</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background-color: #007bff;
+            color: white;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* Header and Navigation */
+      header {
+    background-color: white;
+    color: #1a1a1a;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    height: auto ;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.4rem 0.6rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #007bff;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: #1a1a1a;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8rem 2rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+
+        .hero-content {
+            flex: 1;
+            animation: fadeInLeft 1s ease-out;
+        }
+
+        .hero-content h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+            animation: fadeInRight 1s ease-out;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Services Overview */
+        .services-overview {
+            padding: 4rem 2rem;
+            background-color: #f8f9fa;
+            text-align: center;
+        }
+
+        .services-overview h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1a1a1a;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-item {
+            background-color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+
+        .service-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 1.5rem;
+            border: 4px solid #007bff;
+        }
+
+        .service-item h3 {
+            margin-bottom: 1rem;
+            color: #007bff;
+            font-size: 1.4rem;
+        }
+
+        .service-item p {
+            margin-bottom: 1.5rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Repair Services */
+        .repair-services {
+            padding: 4rem 2rem;
+            background-color: white;
+            text-align: center;
+        }
+
+        .repair-services h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1a1a1a;
+        }
+
+        .repair-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .repair-item {
+            background-color: #f8f9fa;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .repair-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .repair-item h3 {
+            color: #007bff;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .repair-item p {
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+
+        .repair-item ul {
+            text-align: left;
+            padding-left: 1.5rem;
+        }
+
+        .repair-item li {
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+
+        /* Accessories Showcase */
+        .accessories-showcase {
+            padding: 4rem 2rem;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+
+        .accessories-showcase h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1a1a1a;
+        }
+
+        .accessories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .accessory-item {
+            background-color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+
+        .accessory-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .accessory-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .accessory-item h3 {
+            margin-bottom: 0.5rem;
+            color: #007bff;
+            font-size: 1.2rem;
+        }
+
+        .accessory-item p {
+            margin-bottom: 1rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #28a745;
+            display: block;
+        }
+
+        /* Pricing */
+        .pricing {
+            padding: 4rem 2rem;
+            background-color: white;
+            text-align: center;
+        }
+
+        .pricing h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1a1a1a;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-item {
+            background-color: #f8f9fa;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .pricing-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .pricing-item h3 {
+            color: #007bff;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .pricing-item .price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #28a745;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .pricing-item p {
+            margin-bottom: 1.5rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .pricing-item ul {
+            text-align: left;
+            padding-left: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-item li {
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+
+        /* Warranty */
+        .warranty {
+            padding: 4rem 2rem;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+
+        .warranty h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1a1a1a;
+        }
+
+        .warranty-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 3rem;
+        }
+
+        .warranty-text {
+            flex: 1;
+            text-align: left;
+        }
+
+        .warranty-text h3 {
+            color: #007bff;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .warranty-text p {
+            margin-bottom: 1.5rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .warranty-text ul {
+            padding-left: 1.5rem;
+        }
+
+        .warranty-text li {
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+
+        .warranty img {
+            flex: 1;
+            max-width: 400px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Call to Action */
+        .cta {
+            padding: 4rem 2rem;
+            background-color: #007bff;
+            color: white;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 2rem 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #007bff;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #007bff;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 1rem 0;
+            border-top: 1px solid #333;
+            margin-top: 2rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 0.5rem 0;
+                text-align: center;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 6rem 1rem 2rem;
+            }
+
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .services-grid,
+            .repair-grid,
+            .accessories-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .warranty-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .warranty-text {
+                text-align: center;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .services-overview h2,
+            .repair-services h2,
+            .accessories-showcase h2,
+            .pricing h2,
+            .warranty h2,
+            .cta h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h2 {
+                font-size: 1.8rem;
+            }
+
+            .service-item,
+            .repair-item,
+            .accessory-item,
+            .pricing-item {
+                padding: 1.5rem;
+            }
+
+            .services-overview h2,
+            .repair-services h2,
+            .accessories-showcase h2,
+            .pricing h2,
+            .warranty h2,
+            .cta h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>PS5 Station</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Our Services</h2>
+            <p>Comprehensive PS5 support and accessories for gamers</p>
+        </div>
+        <div class="hero-image">
+            <img src="Picture/1.jpg" alt="PS5 Services">
+        </div>
+    </section>
+
+    <section class="services-overview">
+        <h2>What We Offer</h2>
+        <div class="services-grid">
+            <div class="service-item">
+                <img src="Picture/2.jpg" alt="Console Sales">
+                <h3>PS5 Console Sales</h3>
+                <p>Purchase the latest PS5 consoles directly from us. We offer competitive prices and fast shipping.</p>
+                <a href="#" class="btn">Shop Now</a>
+            </div>
+            <div class="service-item">
+                <img src="Picture/3.jpg" alt="Repairs">
+                <h3>Console Repairs</h3>
+                <p>Expert repair services for your PS5. From hardware issues to software problems, we've got you covered.</p>
+                <a href="#" class="btn">Get Quote</a>
+            </div>
+            <div class="service-item">
+                <img src="Picture/4.jpg" alt="Accessories">
+                <h3>Accessories</h3>
+                <p>Wide range of PS5 accessories including controllers, headsets, storage, and more.</p>
+                <a href="#" class="btn">Browse Accessories</a>
+            </div>
+            <div class="service-item">
+                <img src="Picture/5.jpg" alt="Trade-ins">
+                <h3>Trade-ins</h3>
+                <p>Trade in your old gaming consoles for store credit towards new PS5 purchases.</p>
+                <a href="#" class="btn">Trade In</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="repair-services">
+        <h2>Repair Services</h2>
+        <div class="repair-grid">
+            <div class="repair-item">
+                <h3>Hardware Repairs</h3>
+                <p>Fix issues with your PS5's internal components, including disc drives, cooling systems, and more.</p>
+                <ul>
+                    <li>Disc drive replacement</li>
+                    <li>Cooling fan repairs</li>
+                    <li>Power supply fixes</li>
+                    <li>Motherboard repairs</li>
+                </ul>
+            </div>
+            <div class="repair-item">
+                <h3>Controller Repairs</h3>
+                <p>Get your DualSense controllers back in perfect working condition.</p>
+                <ul>
+                    <li>Stick drift fixes</li>
+                    <li>Button replacements</li>
+                    <li>Battery replacements</li>
+                    <li>Charging port repairs</li>
+                </ul>
+            </div>
+            <div class="repair-item">
+                <h3>Software Support</h3>
+                <p>Troubleshoot and resolve software-related issues with your PS5.</p>
+                <ul>
+                    <li>System updates</li>
+                    <li>Account recovery</li>
+                    <li>Game installation issues</li>
+                    <li>Network connectivity</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="accessories-showcase">
+        <h2>Popular Accessories</h2>
+        <div class="accessories-grid">
+            <div class="accessory-item">
+                <img src="Picture/6.jpg" alt="DualSense Controller">
+                <h3>DualSense Controller</h3>
+                <p>Experience haptic feedback and adaptive triggers. Available in multiple colors.</p>
+                <span class="price">$69.99</span>
+            </div>
+            <div class="accessory-item">
+                <img src="Picture/7.jpg" alt="Pulse 3D Headset">
+                <h3>Pulse 3D Headset</h3>
+                <p>Immersive 3D audio for the ultimate gaming experience.</p>
+                <span class="price">$99.99</span>
+            </div>
+            <div class="accessory-item">
+                <img src="Picture/9.jpg" alt="Extra Storage">
+                <h3>1TB SSD Expansion</h3>
+                <p>Expand your PS5 storage with ultra-fast SSD technology.</p>
+                <span class="price">$219.99</span>
+            </div>
+            <div class="accessory-item">
+                <img src="Picture/10.jpg" alt="Charging Station">
+                <h3>Dual Charging Station</h3>
+                <p>Charge two DualSense controllers simultaneously.</p>
+                <span class="price">$29.99</span>
+            </div>
+            <div class="accessory-item">
+                <img src="Picture/11.jpg" alt="HD Camera">
+                <h3>HD Camera</h3>
+                <p>Stream and capture in stunning 1080p resolution.</p>
+                <span class="price">$59.99</span>
+            </div>
+            <div class="accessory-item">
+                <img src="Picture/1.jpg" alt="Media Remote">
+                <h3>Media Remote</h3>
+                <p>Control your entertainment with ease.</p>
+                <span class="price">$29.99</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing">
+        <h2>Service Pricing</h2>
+        <div class="pricing-grid">
+            <div class="pricing-item">
+                <h3>Basic Diagnosis</h3>
+                <span class="price">$49.99</span>
+                <p>Initial console inspection and diagnosis</p>
+                <ul>
+                    <li>Visual inspection</li>
+                    <li>Basic functionality test</li>
+                    <li>Written report</li>
+                </ul>
+                <a href="#" class="btn">Book Now</a>
+            </div>
+            <div class="pricing-item">
+                <h3>Standard Repair</h3>
+                <span class="price">$99.99</span>
+                <p>Most common repair issues</p>
+                <ul>
+                    <li>Parts and labor included</li>
+                    <li>30-day warranty</li>
+                    <li>Free diagnostic</li>
+                </ul>
+                <a href="#" class="btn">Book Now</a>
+            </div>
+            <div class="pricing-item">
+                <h3>Premium Service</h3>
+                <span class="price">$149.99</span>
+                <p>Complex repairs and upgrades</p>
+                <ul>
+                    <li>Advanced repairs</li>
+                    <li>90-day warranty</li>
+                    <li>Priority service</li>
+                </ul>
+                <a href="#" class="btn">Book Now</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="warranty">
+        <h2>Our Warranty</h2>
+        <div class="warranty-content">
+            <div class="warranty-text">
+                <h3>Peace of Mind Guarantee</h3>
+                <p>All our repairs come with a comprehensive warranty to ensure your satisfaction.</p>
+                <ul>
+                    <li>30-90 day warranty on all repairs</li>
+                    <li>Lifetime warranty on parts we install</li>
+                    <li>Free follow-up support</li>
+                    <li>Money-back guarantee on services</li>
+                </ul>
+            </div>
+            <img src="Picture/2.jpg" alt="Warranty">
+        </div>
+    </section>
+
+    <section class="cta">
+        <h2>Need Help with Your PS5?</h2>
+        <p>Contact our experts today for personalized assistance.</p>
+        <a href="contact.html" class="btn">Get in Touch</a>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>PS5 Station</h3>
+                <p>Your ultimate destination for PlayStation 5 information and more.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#">Facebook</a>
+                    <a href="#">Twitter</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">YouTube</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 PS5 Station. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
